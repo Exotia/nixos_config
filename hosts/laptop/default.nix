@@ -19,6 +19,7 @@
   services.power-profiles-daemon.enable = true; # balanced / power-saver / performance
   services.upower.enable = true;                # battery info for waybar etc.
   services.fwupd.enable = true;                 # firmware updates
+  zramSwap.enable = true;                       # compressed RAM swap, no swap partition
   environment.systemPackages = [ pkgs.brightnessctl ]; # screen brightness keys
 
   # Do not change: set at install time, keeps stateful data compatible.
