@@ -39,6 +39,7 @@
     {
       nixosConfigurations = {
         nixos = mkHost { name = "nixos"; };
+        laptop = mkHost { name = "laptop"; };
       };
     };
 }
