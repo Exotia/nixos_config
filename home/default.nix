@@ -7,6 +7,7 @@
     ./git.nix
     ./theming.nix
     ./neovim.nix
+    ./dotfiles.nix
   ];
 
   home.username = "oso";
