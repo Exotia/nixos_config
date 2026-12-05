@@ -53,7 +53,26 @@ in
   # Fuzzel ignores the GTK setting and defaults to hicolor, so set it here too
   programs.fuzzel = {
     enable = true;
-    settings.main.icon-theme = "pixora-dark";
+    settings = {
+      main.icon-theme = "pixora-dark";
+      # Purple palette, matches config/waybar/style.css (RRGGBBAA)
+      colors = {
+        background = "120b1ff0";
+        text = "ece4ffff";
+        prompt = "c4a7ffff";
+        input = "ece4ffff";
+        placeholder = "8f80b3ff";
+        match = "e07ef0ff";
+        selection = "2b1d47ff";
+        selection-text = "ece4ffff";
+        selection-match = "e07ef0ff";
+        border = "c4a7ffcc";
+      };
+      border = {
+        width = 2;
+        radius = 8; # close to the window rounding
+      };
+    };
   };
 
   # Qt apps (Dolphin, KeePassXC) follow the dark Adwaita style

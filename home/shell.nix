@@ -15,6 +15,47 @@
       plugins = [ "git" "sudo" ]; # sudo: press ESC twice to prefix the last command with sudo
     };
 
+    # Grey "ghost" completion from history; press → to accept
+    autosuggestion = {
+      enable = true;
+      highlight = "fg=#5e4d85";
+    };
+
+    # Colors commands as you type. Purple palette, matches config/waybar/style.css
+    syntaxHighlighting = {
+      enable = true;
+      highlighters = [ "brackets" ]; # "main" is always on
+      styles = {
+        # commands
+        command = "fg=#c4a7ff";
+        builtin = "fg=#c4a7ff";
+        alias = "fg=#c4a7ff";
+        function = "fg=#c4a7ff";
+        precommand = "fg=#e07ef0,italic"; # sudo, nohup, ...
+        reserved-word = "fg=#e07ef0";     # if, for, do, ...
+        unknown-token = "fg=#ff5c8a";     # typo / command not found
+        # arguments
+        path = "fg=#ece4ff,underline";
+        globbing = "fg=#7aa2ff";
+        single-hyphen-option = "fg=#7aa2ff";
+        double-hyphen-option = "fg=#7aa2ff";
+        single-quoted-argument = "fg=#a6e3c4";
+        double-quoted-argument = "fg=#a6e3c4";
+        dollar-quoted-argument = "fg=#a6e3c4";
+        back-quoted-argument = "fg=#e07ef0";
+        dollar-double-quoted-argument = "fg=#f5b98a"; # $var inside "..."
+        assign = "fg=#f5b98a";
+        redirection = "fg=#e07ef0";
+        commandseparator = "fg=#e07ef0";      # ; && ||
+        comment = "fg=#5e4d85,italic";
+        # matching brackets cycle through the palette
+        bracket-level-1 = "fg=#c4a7ff";
+        bracket-level-2 = "fg=#e07ef0";
+        bracket-level-3 = "fg=#7aa2ff";
+        bracket-error = "fg=#ff5c8a,bold";
+      };
+    };
+
     # Powerlevel10k from nixpkgs (Nix's Oh My Zsh is read-only, so it can't be cloned into it)
     plugins = [
       {
@@ -41,6 +82,16 @@
   # Your p10k look from the Mac. `p10k configure` writes ~/.p10k.zsh; to keep a new
   # look, copy that file over config/p10k.zsh and rebuild.
   home.file.".p10k.zsh".source = ../config/p10k.zsh;
+
+  # fastfetch: config in config/fastfetch/config.jsonc (linked by home/dotfiles.nix)
+  home.packages = [ pkgs.fastfetch ];
+
+  # Its logo: Mega Charizard X sprite, rendered once at build time by pokeget
+  # (so pokeget doesn't run on every fastfetch). Other Pokémon: change the args.
+  xdg.configFile."fastfetch/charizard.txt".source =
+    pkgs.runCommand "charizard-mega-x.txt" { } ''
+      ${pkgs.pokeget-rs}/bin/pokeget charizard --mega-x --hide-name > $out
+    '';
 
   # Kept as a fallback shell (e.g. if zsh config breaks)
   programs.bash.enable = true;

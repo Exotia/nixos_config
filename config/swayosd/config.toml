@@ -1,0 +1,13 @@
+# SwayOSD: volume/brightness popups. Started in config/hypr/autostart.lua,
+# triggered by the media keys in config/hypr/bindings/binds.lua.
+# Default config for reference: swayosd package, etc/xdg/swayosd/config.toml
+
+[server]
+# Lower third of the screen (0.5 = center, 1.0 = bottom)
+top_margin = 0.8
+# Same cap as before (wpctl -l 1): no volume above 100%
+max_volume = 100
+# Never let brightness keys turn the screen fully black
+min_brightness = 5
+show_percentage = true
+duration = 1200

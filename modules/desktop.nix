@@ -12,6 +12,9 @@
   environment.systemPackages = with pkgs; [
     ghostty # terminal
     waybar # status bar
+    inotify-tools # inotifywait, used by waybar auto_reload.sh
+    btop # system monitor (waybar cpu click)
+    htop # process viewer (waybar memory click)
     fuzzel # launcher
     mako # notifications
     hyprpaper # wallpaper
@@ -23,7 +26,9 @@
     #-- Audio Setup --#
     pipewire
     pulsemixer # TUI for audio Mixer
+    wiremix # advanced TUI for Audio for later
     playerctl # CLI control media players via hotkeys
+    swayosd # volume/brightness popups (config/swayosd/)
 
     #-- Clipboard --#
     wl-clipboard
@@ -33,7 +38,7 @@
 
     #-- Bluetooth --#
     bluez-tools
-    blueman
+    bluetui
 
     #-- Image and Video Preview --#
     imv
@@ -47,6 +52,10 @@
     alsa.support32Bit = true;
     pulse.enable = true;
   };
+  # SwayOSD's udev rule lets the "video" group write the screen backlight
+  # (user is in "video", see modules/system.nix)
+  services.udev.packages = [ pkgs.swayosd ];
+
   hardware.bluetooth.enable = true;
   services.blueman.enable = true;
 }

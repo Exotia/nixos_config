@@ -1,0 +1,192 @@
+/* Purple palette, sampled from wallpapers/galaxy.jpg */
+@define-color highlight #c4a7ff;  /* lilac accent: active workspace, clock, volume */
+@define-color accent-2 #e07ef0;   /* magenta: media now playing */
+@define-color danger #ff5c8a;     /* pink-red: urgent, submap, critical battery */
+@define-color ok #a6e3c4;         /* charging */
+@define-color warn #f5b98a;       /* low battery */
+@define-color text #ece4ff;       /* lavender-white */
+@define-color border alpha(#c4a7ff, 0.18);
+@define-color dark-9 #120b1f;     /* pill background */
+@define-color dark-8 #1c1230;
+@define-color dark-7 #2b1d47;     /* slider trough */
+@define-color dark-6 #3e2c63;
+@define-color dark-5 #8f80b3;     /* muted text */
+
+/* Reset */
+* {
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  /* Nerd Font installed via fonts.packages in modules/system.nix */
+  font-family: "DepartureMono Nerd Font Propo";
+  font-size: 14px;
+}
+
+/* Transparent bar so the pills float */
+window#waybar {
+  background: transparent;
+  color: @text;
+}
+
+/* ---- Pills ---- */
+#workspaces,
+#clock,
+#submap,
+#volume,
+#bluetooth,
+#network,
+#cpu,
+#memory,
+#tray,
+#battery {
+  background-color: @dark-9;
+  padding: 2px 12px;
+  margin: 6px 4px;
+  border-radius: 12px;
+  border: 1px solid @border;
+}
+
+/* ---- Workspaces ---- */
+#workspaces {
+  margin-left: 10px;
+  padding: 2px 4px;
+}
+
+#workspaces button {
+  padding: 0 6px;
+  margin: 2px 0;
+  border-radius: 8px;
+  background: transparent;
+  color: alpha(@text, 0.4);
+  transition: all 0.3s ease;
+}
+
+#workspaces button.active {
+  color: @highlight;
+  font-weight: bold;
+}
+
+#workspaces button:hover {
+  background: alpha(@highlight, 0.12);
+  color: @text;
+}
+
+#workspaces button.urgent {
+  color: @danger;
+}
+
+/* ---- Center clock (accent pill) ---- */
+#clock {
+  background-color: alpha(@highlight, 0.1);
+  border: 1px solid alpha(@highlight, 0.25);
+  color: @highlight;
+  font-weight: bold;
+}
+
+/* ---- Right side ---- */
+#battery {
+  margin-right: 10px;
+}
+
+#submap {
+  background-color: alpha(@danger, 0.15);
+  border: 1px solid alpha(@danger, 0.35);
+  color: @danger;
+}
+
+#battery.charging {
+  color: @ok;
+}
+
+#battery.warning:not(.charging) {
+  color: @warn;
+}
+
+#battery.critical:not(.charging) {
+  color: @danger;
+}
+
+#pulseaudio {
+  color: @highlight;
+}
+
+/* ---- Volume slider (inside the volume pill) ---- */
+#pulseaudio-slider {
+  padding: 0px;
+  margin: 0px;
+  margin-left: 8px;
+}
+
+#pulseaudio-slider slider {
+  all: unset;
+  min-height: 0;
+  min-width: 0;
+  opacity: 0;
+  background-image: none;
+  border: none;
+  box-shadow: none;
+}
+
+#pulseaudio-slider trough {
+  min-height: 8px;
+  min-width: 75px;
+  border-radius: 5px;
+  background: @dark-7;
+}
+
+#pulseaudio-slider highlight {
+  min-width: 10px;
+  border-radius: 5px;
+  background: @highlight;
+}
+
+/* ---- Media pill ----
+ * Styled on the three child modules (not the #media group box) so the pill
+ * disappears with them: waybar hides a custom module whose script prints
+ * nothing, which happens when no player is running. Together they draw one
+ * pill: left cap on the animation, right cap on the time. */
+#custom-media-animation,
+#custom-media-now-playing,
+#custom-media-time {
+  background-color: @dark-9;
+  border-top: 1px solid @border;
+  border-bottom: 1px solid @border;
+  margin: 6px 0;
+  padding: 2px 0;
+}
+
+#custom-media-animation {
+  color: @accent-2;
+  font-size: 13px;
+  border-left: 1px solid @border;
+  border-radius: 12px 0 0 12px;
+  margin-left: 4px;
+  padding-left: 12px;
+  padding-right: 8px;
+}
+
+#custom-media-now-playing {
+  color: @accent-2;
+  padding-right: 8px;
+}
+
+#custom-media-time {
+  color: @dark-5;
+  border-right: 1px solid @border;
+  border-radius: 0 12px 12px 0;
+  margin-right: 4px;
+  padding-right: 12px;
+}
+
+/* ---- Tooltips ---- */
+tooltip {
+  background: @dark-9;
+  border: 1px solid @border;
+  border-radius: 8px;
+}
+
+tooltip label {
+  color: @text;
+}

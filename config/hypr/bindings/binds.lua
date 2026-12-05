@@ -3,41 +3,105 @@
 local terminal    = "ghostty"
 local browser     = "firefox"
 local fileManager = "dolphin"
+local music       = "spotify"
 local menu        = "fuzzel"
+local bluetooth   = "bluetui"
+local audio       = "pulsemixer" -- or "wiremix"
+local youtube     = browser .. " --new-window https://youtube.com"
+
 
 -------------------
 ---- LAUNCHING ----
 -------------------
 
-hl.bind("SUPER + SPACE",         hl.dsp.exec_cmd(menu))
-hl.bind("SUPER + SHIFT + SPACE", hl.dsp.exec_cmd(browser))
-hl.bind("SUPER + F",             hl.dsp.exec_cmd(fileManager))
+local mainMod = "SUPER"
+local secondMod= "SUPER + SHIFT"
 
--- Terminal: press SUPER+ALT on its own (fires on release), in either order
-hl.bind("SUPER + Alt_L", hl.dsp.exec_cmd(terminal), { release = true })
-hl.bind("ALT + Super_L", hl.dsp.exec_cmd(terminal), { release = true })
+hl.bind(mainMod .. " + SPACE",         hl.dsp.exec_cmd(menu))
+hl.bind(mainMod .. " + F",             hl.dsp.exec_cmd(fileManager))
+hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal), { release = true })
+hl.bind(secondMod .. " + RETURN", hl.dsp.exec_cmd(browser))
+hl.bind(mainMod .. " + Y", hl.dsp.exec_cmd(youtube))
+
+--------------------
+---- BACKGROUND ----
+--------------------
+-- Hidden windows live on the special workspace "special:bg".
+
+local function hide_active()
+    hl.dispatch(hl.dsp.window.move({ workspace = "special:bg", follow = false }))
+end
+
+-- Launch-or-toggle: not running -> start it; hidden -> bring it to the
+-- current workspace; focused -> hide it; elsewhere -> focus it.
+local function launch_or_toggle(cmd, class)
+    local current = hl.get_active_workspace()
+    for _, w in ipairs(hl.get_windows()) do
+        local c = (w.class ~= "" and w.class or w.initial_class):lower()
+        if c:find(class:lower(), 1, true) then
+            if w.workspace and w.workspace.special then
+                hl.dispatch(hl.dsp.focus({ window = "address:" .. w.address }))
+                hl.dispatch(hl.dsp.window.move({ workspace = current.name }))
+            elseif w.active then
+                hide_active()
+            else
+                hl.dispatch(hl.dsp.focus({ window = "address:" .. w.address }))
+            end
+            return
+        end
+    end
+    hl.dispatch(hl.dsp.exec_cmd(cmd))
+end
+
+hl.bind(mainMod .. " + S", function() launch_or_toggle(music, "spotify") end)
+
+-- Floating terminal panels (class "tui.*" -> floated/centered by a window rule in hyprland.lua)
+local function tui(name, cmd)
+    return function()
+        launch_or_toggle(terminal .. " --class=tui." .. name .. " -e " .. cmd, "tui." .. name)
+    end
+end
+hl.bind(mainMod .. " + B", tui("bluetooth", bluetooth))
+hl.bind(mainMod .. " + M", tui("audio", audio))
+
+-- Hide the focused window; if it is already hidden (you're peeking with
+-- SUPER+SHIFT+H), bring it back to the current workspace instead.
+hl.bind(mainMod .. " + H", function()
+    local w = hl.get_active_window()
+    if not w then return end
+    if w.workspace and w.workspace.special then
+        hl.dispatch(hl.dsp.window.move({ workspace = hl.get_active_workspace().name }))
+        if hl.get_active_special_workspace() then
+            hl.dispatch(hl.dsp.workspace.toggle_special("bg")) -- close the peek view
+        end
+        hl.dispatch(hl.dsp.focus({ window = "address:" .. w.address }))
+    else
+        hide_active()
+    end
+end)
+hl.bind(secondMod .. " + H", hl.dsp.workspace.toggle_special("bg"))      -- peek at hidden windows
 
 -----------------
 ---- CLOSING ----
 -----------------
 
-hl.bind("SUPER + W", hl.dsp.window.close())
-
--- Close every window and go back to workspace 1
-hl.bind("CTRL + ALT + DELETE", function()
-    for _, w in ipairs(hl.get_windows()) do
-        hl.dispatch(hl.dsp.window.close({ window = "address:" .. w.address }))
-    end
-    hl.dispatch(hl.dsp.focus({ workspace = 1 }))
-end)
+hl.bind(mainMod .. " + W", hl.dsp.window.close())
 
 ----------------
 ---- TILING ----
 ----------------
 
-hl.bind("SUPER + SHIFT + T", hl.dsp.window.float({ action = "toggle" }))
-hl.bind("SUPER + SHIFT + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
-hl.bind("SUPER + SHIFT + J", hl.dsp.layout("togglesplit")) -- dwindle only
+-- Toggle float; when it becomes floating, give it a fixed size and center it
+hl.bind(secondMod .. " + T", function()
+    hl.dispatch(hl.dsp.window.float({ action = "toggle" }))
+    local w = hl.get_active_window()
+    if w and w.floating then
+        hl.dispatch(hl.dsp.window.resize({ x = 1200, y = 800 }))
+        hl.dispatch(hl.dsp.window.center())
+    end
+end)
+hl.bind( secondMod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
+hl.bind( secondMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
 
 -- Cycle windows on the current workspace
 hl.bind("ALT + TAB", function()
@@ -49,54 +113,56 @@ end)
 ---- FOCUS / RESIZE -------
 ---------------------------
 
-hl.bind("SUPER + LEFT",  hl.dsp.focus({ direction = "left" }))
-hl.bind("SUPER + RIGHT", hl.dsp.focus({ direction = "right" }))
-hl.bind("SUPER + UP",    hl.dsp.focus({ direction = "up" }))
-hl.bind("SUPER + DOWN",  hl.dsp.focus({ direction = "down" }))
+hl.bind(mainMod .. " + L",  hl.dsp.focus({ direction = "left" }))
+hl.bind(mainMod .. " + H", hl.dsp.focus({ direction = "right" }))
+hl.bind(mainMod .. " + K",    hl.dsp.focus({ direction = "up" }))
+hl.bind(mainMod .. " + J",  hl.dsp.focus({ direction = "down" }))
 
-hl.bind("SUPER + CTRL + LEFT",  hl.dsp.window.resize({ x = -100, y = 0,    relative = true }), { repeating = true })
-hl.bind("SUPER + CTRL + RIGHT", hl.dsp.window.resize({ x = 100,  y = 0,    relative = true }), { repeating = true })
-hl.bind("SUPER + CTRL + UP",    hl.dsp.window.resize({ x = 0,    y = -100, relative = true }), { repeating = true })
-hl.bind("SUPER + CTRL + DOWN",  hl.dsp.window.resize({ x = 0,    y = 100,  relative = true }), { repeating = true })
+hl.bind(mainMod .. " + CTRL + H",  hl.dsp.window.resize({ x = -100, y = 0,    relative = true }), { repeating = true })
+hl.bind(mainMod .. " + CTRL + L", hl.dsp.window.resize({ x = 100,  y = 0,    relative = true }), { repeating = true })
+hl.bind(mainMod .. " + CTRL + K",    hl.dsp.window.resize({ x = 0,    y = -100, relative = true }), { repeating = true })
+hl.bind(mainMod .. " + CTRL + J",  hl.dsp.window.resize({ x = 0,    y = 100,  relative = true }), { repeating = true })
 
--- Move/resize with SUPER + left/right mouse drag
-hl.bind("SUPER + mouse:272", hl.dsp.window.drag(),   { mouse = true })
-hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true })
+-- Move/resize with mainMod + left/right mouse drag
+hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
+hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 --------------------
 ---- WORKSPACES ----
 --------------------
 
--- SUPER + [1-0] switch, SUPER + SHIFT + [1-0] move window
+-- mainMod + [1-0] switch, SUPER + SHIFT + [1-0] move window
 for i = 1, 10 do
     local key = i % 10 -- 10 maps to key 0
-    hl.bind("SUPER + " .. key,         hl.dsp.focus({ workspace = i }))
-    hl.bind("SUPER + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+    hl.bind(mainMod .. " + " .. key,         hl.dsp.focus({ workspace = i }))
+    hl.bind( secondMod .. " + " .. key, hl.dsp.window.move({ workspace = i }))
 end
 
 -- Scroll through existing workspaces
-hl.bind("SUPER + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
-hl.bind("SUPER + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
+hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
+hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
 
 -------------------
 ---- CLIPBOARD ----
 -------------------
 
 -- Mac-style copy/paste/cut (also works in terminals)
-hl.bind("SUPER + C", hl.dsp.send_shortcut({ mods = "CTRL",  key = "Insert" }))
-hl.bind("SUPER + V", hl.dsp.send_shortcut({ mods = "SHIFT", key = "Insert" }))
-hl.bind("SUPER + X", hl.dsp.send_shortcut({ mods = "CTRL",  key = "X" }))
+hl.bind(mainMod .. " + C", hl.dsp.send_shortcut({ mods = "CTRL",  key = "Insert" }))
+hl.bind(mainMod .. " + V", hl.dsp.send_shortcut({ mods = "SHIFT", key = "Insert" }))
+hl.bind(mainMod .. " + X", hl.dsp.send_shortcut({ mods = "CTRL",  key = "X" }))
 
 ---------------
 ---- MEDIA ----
 ---------------
 
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true })
-hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true, repeating = true })
-hl.bind("XF86AudioMicMute",     hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),   { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"),                  { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown",hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"),                  { locked = true, repeating = true })
+-- Volume/brightness go through SwayOSD, which changes the value AND shows the
+-- purple popup (config/swayosd/). Old wpctl/brightnessctl binds: binds.lua.bak
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("swayosd-client --output-volume +5"),        { locked = true, repeating = true })
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("swayosd-client --output-volume -5"),        { locked = true, repeating = true })
+hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("swayosd-client --output-volume mute-toggle"), { locked = true })
+hl.bind("XF86AudioMicMute",     hl.dsp.exec_cmd("swayosd-client --input-volume mute-toggle"),  { locked = true })
+hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd("swayosd-client --brightness +5"),           { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown",hl.dsp.exec_cmd("swayosd-client --brightness -5"),           { locked = true, repeating = true })
 
 hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = true })
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
@@ -107,5 +173,5 @@ hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = tr
 ---- POWER ----
 ---------------
 
-hl.bind("SUPER + ESCAPE", hl.dsp.exec_cmd("systemctl poweroff"))
-hl.bind("SUPER + M",      hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
+hl.bind(mainMod .. " + ESCAPE",   hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'")) -- logout
+hl.bind(secondMod .. " + ESCAPE", hl.dsp.exec_cmd("systemctl poweroff"))                                                                -- shutdown

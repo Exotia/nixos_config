@@ -35,11 +35,8 @@
       nil # Nix
       nixfmt
 
-      #-- RUST --#
+      #-- RUST --# (cargo/rustc themselves: home/dev.nix)
       rust-analyzer
-      cargo
-      rustc
-      cargo-nextest
       lldb
 
       #-- PYTHON --#

@@ -1,0 +1,68 @@
+/* SwayOSD popup. Purple palette, matches config/waybar/style.css */
+@define-color highlight #c4a7ff;
+@define-color accent-2 #e07ef0;
+@define-color text #ece4ff;
+@define-color dark-9 #120b1f;
+@define-color dark-7 #2b1d47;
+@define-color dark-5 #8f80b3;
+
+window#osd {
+  border-radius: 12px;
+  font-family: "DepartureMono Nerd Font Propo"; /* same as waybar */
+  font-size: 12px;
+  border: 1px solid alpha(@highlight, 0.25);
+  background: alpha(@dark-9, 0.92);
+}
+
+window#osd #container {
+  margin: 6px 12px;
+}
+
+window#osd image,
+window#osd label {
+  color: @text;
+}
+
+window#osd image {
+  -gtk-icon-size: 16px;
+}
+
+/* Muted volume / disabled state */
+window#osd progressbar:disabled,
+window#osd image:disabled {
+  opacity: 0.45;
+}
+
+window#osd progressbar,
+window#osd segmentedprogress {
+  min-height: 5px;
+  min-width: 120px;
+  border-radius: 999px;
+  background: transparent;
+  border: none;
+}
+
+window#osd trough,
+window#osd segment {
+  min-height: inherit;
+  border-radius: inherit;
+  border: none;
+  background: @dark-7;
+}
+
+/* Filled part: lilac -> magenta, like the active window border */
+window#osd progress,
+window#osd segment.active {
+  min-height: inherit;
+  border-radius: inherit;
+  border: none;
+  background-image: linear-gradient(to right, @highlight, @accent-2);
+}
+
+window#osd segment {
+  margin-left: 8px;
+}
+
+window#osd segment:first-child {
+  margin-left: 0;
+}
