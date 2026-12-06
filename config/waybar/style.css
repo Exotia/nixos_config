@@ -96,6 +96,21 @@ window#waybar {
   color: @danger;
 }
 
+/* REC pill, only visible while `record` runs (custom_modules/recording.sh) */
+#custom-recording.recording {
+  background-color: alpha(@danger, 0.15);
+  border: 1px solid alpha(@danger, 0.35);
+  border-radius: 12px;
+  padding: 2px 12px;
+  margin: 6px 4px;
+  color: @danger;
+  animation: rec-pulse 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes rec-pulse {
+  to { color: alpha(@danger, 0.45); }
+}
+
 #battery.charging {
   color: @ok;
 }

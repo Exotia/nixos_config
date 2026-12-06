@@ -9,7 +9,7 @@
     "position": "top",
     "modules-left": ["hyprland/workspaces", "group/media"],
     "modules-center": ["clock"],
-    "modules-right": ["hyprland/submap", "group/volume", "bluetooth", "network", "cpu", "memory", "tray", "battery"],
+    "modules-right": ["custom/recording", "hyprland/submap", "group/volume", "bluetooth", "network", "cpu", "memory", "tray", "battery"],
     "hyprland/workspaces": {
         "format": "{icon}",
         "on-click": "activate",
@@ -74,7 +74,7 @@
         },
         "scroll-step": 1,
         "ignored-sinks": ["Easy Effects Sink"],
-        "on-click": "ghostty --class=tui.audio -e pulsemixer", // same window as SUPER+M
+        "on-click": "ghostty --class=tui.audio -e wiremix", // same window as SUPER+M
     },
     "pulseaudio/slider": {
         "min": 0,
@@ -107,6 +107,13 @@
     "custom/media-animation": {
       "exec": "~/.config/waybar/custom_modules/media/media-animation.sh",
       "tooltip": false,
+    },
+    "custom/recording": {
+      "exec": "~/.config/waybar/custom_modules/recording.sh",
+      "return-type": "json",
+      "interval": "once",
+      "signal": 8, // record.sh sends RTMIN+8 on start/stop
+      "on-click": "record", // stops the running recording
     },
     "custom/media-time": {
       "exec": "~/.config/waybar/custom_modules/media/media-time.sh",

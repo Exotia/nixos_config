@@ -88,7 +88,58 @@
   home.file.".p10k.zsh".source = ../config/p10k.zsh;
 
   # fastfetch: config in config/fastfetch/config.jsonc (linked by home/dotfiles.nix)
-  home.packages = [ pkgs.fastfetch ];
+  home.packages = [
+    pkgs.fastfetch
+
+    # aniworld-cli: anime from aniworld.to with German subs/dubs (not in nixpkgs).
+    # To update: change version, set hash = "", rebuild, paste the hash from the error.
+    (let
+      # nixpkgs' patchright is marked broken (it packages the wrong project), so use the PyPI wheel.
+      # aniworld imports it at startup; it only drives a browser when a site shows a captcha.
+      patchright = pkgs.python3Packages.buildPythonPackage rec {
+        pname = "patchright";
+        version = "1.64.4";
+        format = "wheel";
+        src = pkgs.python3Packages.fetchPypi {
+          inherit pname version format;
+          dist = "py3";
+          python = "py3";
+          platform = "manylinux1_x86_64";
+          hash = "sha256-pYCu4W6J7yVSxn6POIu68bfTG0tRIRodS1hDArn+tp8=";
+        };
+        # the wheel ships a generic-Linux node binary
+        nativeBuildInputs = [ pkgs.autoPatchelfHook ];
+        buildInputs = [ pkgs.stdenv.cc.cc.lib ];
+        dependencies = with pkgs.python3Packages; [ pyee greenlet ];
+      };
+    in pkgs.python3Packages.buildPythonApplication rec {
+      pname = "aniworld";
+      version = "5.8.2";
+      pyproject = true;
+      src = pkgs.python3Packages.fetchPypi {
+        inherit pname version;
+        hash = "sha256-WZTSv2DUPom04wen3XfDUFnQu9Yus+pTWjxcz2G7nzY=";
+      };
+      build-system = [ pkgs.python3Packages.setuptools ];
+      dependencies = with pkgs.python3Packages; [
+        certifi
+        niquests
+        npyscreen
+        ffmpeg-python
+        python-dotenv
+        flask
+        flask-wtf
+        waitress
+        packaging
+        cryptography
+        patchright
+        curl-cffi
+        urllib3 # imported but not declared upstream
+      ];
+      # mpv to watch, ffmpeg to download; otherwise aniworld tries to download its own copies
+      makeWrapperArgs = [ "--prefix" "PATH" ":" (lib.makeBinPath [ pkgs.mpv pkgs.ffmpeg ]) ];
+    })
+  ];
 
   # Its logo: Mega Charizard X sprite, rendered once at build time by pokeget
   # (so pokeget doesn't run on every fastfetch). Other Pokémon: change the args.

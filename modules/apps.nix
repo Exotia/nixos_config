@@ -3,6 +3,8 @@
 # Graphical applications.
 {
   programs.firefox.enable = true;
+  # lets generic Linux binaries run (uv's Python, wheels for aniworld-cli)
+  programs.nix-ld.enable = true;
 
   environment.systemPackages = with pkgs; [
     vesktop # Discord
@@ -12,7 +14,6 @@
     orca-slicer # 3D-Printing
     slack # Messages
     vlc # Media Player
-    ani-cli # CLI tool to watch Anime
 
   ];
 }

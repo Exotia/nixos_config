@@ -293,6 +293,15 @@ hl.window_rule({
     center = true,
 })
 
+-- Screenshot annotation (satty): float it centered like the TUI panels
+hl.window_rule({
+    name  = "float-satty",
+    match = { class = "^(com\\.gabm\\.satty|org\\.satty\\.satty|satty)$" },
+
+    float  = true,
+    center = true,
+})
+
 -- Hyprland-run windowrule
 hl.window_rule({
     name  = "move-hyprland-run",
