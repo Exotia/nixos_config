@@ -10,6 +10,7 @@
     ./dev.nix
     ./dotfiles.nix
     ./ssh.nix
+    ./claude.nix
   ];
 
   home.username = "oso";

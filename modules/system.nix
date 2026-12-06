@@ -31,7 +31,6 @@
     neovim
     wget
     git
-    claude-code
   ];
 
   fonts.packages = with pkgs; [

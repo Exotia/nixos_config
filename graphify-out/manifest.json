@@ -1,0 +1,74 @@
+{
+  "config/hypr/autostart.lua": {
+    "mtime": 1796476166.283099,
+    "seen": 1796566298.0300245,
+    "ast_hash": "18a3cd07cb522fbbdfa494ada6707086",
+    "semantic_hash": "18a3cd07cb522fbbdfa494ada6707086"
+  },
+  "config/hypr/bindings/binds.lua": {
+    "mtime": 1796476129.966575,
+    "seen": 1796566298.0300405,
+    "ast_hash": "ccef74ce55a0186d6c8b79f5f027a8aa",
+    "semantic_hash": "ccef74ce55a0186d6c8b79f5f027a8aa"
+  },
+  "config/hypr/hyprland.lua": {
+    "mtime": 1796465919.9373453,
+    "seen": 1796566298.0300488,
+    "ast_hash": "46662fcd1b82b1d863782d51f2d9845e",
+    "semantic_hash": "46662fcd1b82b1d863782d51f2d9845e"
+  },
+  "config/hypr/monitors/laptop.lua": {
+    "mtime": 1796427287.2464278,
+    "seen": 1796566298.0300536,
+    "ast_hash": "63cb94c00aaecd11b2b79b3bdc621e69",
+    "semantic_hash": "63cb94c00aaecd11b2b79b3bdc621e69"
+  },
+  "config/hypr/monitors/nixos.lua": {
+    "mtime": 1796425571.584477,
+    "seen": 1796566298.0300581,
+    "ast_hash": "3bc55b462180528460d7c49a282c2bbd",
+    "semantic_hash": "3bc55b462180528460d7c49a282c2bbd"
+  },
+  "config/swayosd/style.css": {
+    "mtime": 1796476307.5497222,
+    "seen": 1796566298.030063,
+    "ast_hash": "87776f89745c708811a1475eb9819f91",
+    "semantic_hash": "87776f89745c708811a1475eb9819f91"
+  },
+  "config/waybar/auto_reload.sh": {
+    "mtime": 1796461362.1876607,
+    "seen": 1796566298.0300672,
+    "ast_hash": "23d45cfc4b523cfae1be03d9b9fe44ee",
+    "semantic_hash": "23d45cfc4b523cfae1be03d9b9fe44ee"
+  },
+  "config/waybar/custom_modules/media/media-animation.sh": {
+    "mtime": 1796465383.163998,
+    "seen": 1796566298.030071,
+    "ast_hash": "635b37a6f264936fd3b6af9b07441220",
+    "semantic_hash": "635b37a6f264936fd3b6af9b07441220"
+  },
+  "config/waybar/custom_modules/media/media-now-playing.sh": {
+    "mtime": 1796462495.7311218,
+    "seen": 1796566298.030075,
+    "ast_hash": "4a0795eab1fae7af8dbc85b9ffa8e06f",
+    "semantic_hash": "4a0795eab1fae7af8dbc85b9ffa8e06f"
+  },
+  "config/waybar/custom_modules/media/media-time.sh": {
+    "mtime": 1796462495.7262278,
+    "seen": 1796566298.030079,
+    "ast_hash": "e8ac15bb30931cd847a902cbc2b9fae3",
+    "semantic_hash": "e8ac15bb30931cd847a902cbc2b9fae3"
+  },
+  "config/waybar/style.css": {
+    "mtime": 1796465636.8861086,
+    "seen": 1796566298.0300827,
+    "ast_hash": "8fab542f48c65cfbad6a39ca5cc75142",
+    "semantic_hash": "8fab542f48c65cfbad6a39ca5cc75142"
+  },
+  "wallpapers/galaxy.jpg": {
+    "mtime": 1796465562.3167317,
+    "seen": 1796566298.0300872,
+    "ast_hash": "66ac2b00b5777dea83056b3e497ab9c9",
+    "semantic_hash": "66ac2b00b5777dea83056b3e497ab9c9"
+  }
+}

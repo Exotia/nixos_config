@@ -12,6 +12,7 @@
     orca-slicer # 3D-Printing
     slack # Messages
     vlc # Media Player
+    ani-cli # CLI tool to watch Anime
 
   ];
 }

@@ -13,6 +13,12 @@
         identityFile = "~/.ssh/gitlab"; # private key (not .pub)
         addressFamily = "inet";         # force IPv4
       };
+      "github.com" = {
+        hostname = "github.com";
+        user = "git";
+        identityFile = "~/.ssh/github";
+        addressFamily = "inet";
+      };
     };
   };
 }
