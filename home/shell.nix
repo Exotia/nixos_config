@@ -4,6 +4,7 @@
 {
   home.shellAliases = {
     nrs = "sudo nixos-rebuild switch --flake ~/nixos-config#\"$(hostname)\"";
+    nfu = "sudo nix flake update";
   };
 
   programs.zsh = {
@@ -12,7 +13,10 @@
     oh-my-zsh = {
       enable = true;
       theme = ""; # the prompt comes from Powerlevel10k below, not an Oh My Zsh theme
-      plugins = [ "git" "sudo" ]; # sudo: press ESC twice to prefix the last command with sudo
+      plugins = [
+        "git"
+        "sudo"
+      ]; # sudo: press ESC twice to prefix the last command with sudo
     };
 
     # Grey "ghost" completion from history; press → to accept
@@ -32,8 +36,8 @@
         alias = "fg=#c4a7ff";
         function = "fg=#c4a7ff";
         precommand = "fg=#e07ef0,italic"; # sudo, nohup, ...
-        reserved-word = "fg=#e07ef0";     # if, for, do, ...
-        unknown-token = "fg=#ff5c8a";     # typo / command not found
+        reserved-word = "fg=#e07ef0"; # if, for, do, ...
+        unknown-token = "fg=#ff5c8a"; # typo / command not found
         # arguments
         path = "fg=#ece4ff,underline";
         globbing = "fg=#7aa2ff";
@@ -46,7 +50,7 @@
         dollar-double-quoted-argument = "fg=#f5b98a"; # $var inside "..."
         assign = "fg=#f5b98a";
         redirection = "fg=#e07ef0";
-        commandseparator = "fg=#e07ef0";      # ; && ||
+        commandseparator = "fg=#e07ef0"; # ; && ||
         comment = "fg=#5e4d85,italic";
         # matching brackets cycle through the palette
         bracket-level-1 = "fg=#c4a7ff";
@@ -88,10 +92,9 @@
 
   # Its logo: Mega Charizard X sprite, rendered once at build time by pokeget
   # (so pokeget doesn't run on every fastfetch). Other Pokémon: change the args.
-  xdg.configFile."fastfetch/charizard.txt".source =
-    pkgs.runCommand "charizard-mega-x.txt" { } ''
-      ${pkgs.pokeget-rs}/bin/pokeget charizard --mega-x --hide-name > $out
-    '';
+  xdg.configFile."fastfetch/charizard.txt".source = pkgs.runCommand "charizard-mega-x.txt" { } ''
+    ${pkgs.pokeget-rs}/bin/pokeget charizard --mega-x --hide-name > $out
+  '';
 
   # Kept as a fallback shell (e.g. if zsh config breaks)
   programs.bash.enable = true;

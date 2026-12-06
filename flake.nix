@@ -55,7 +55,7 @@
     in
     {
       nixosConfigurations = {
-        nixos = mkHost { name = "nixos"; };
+        nixos = mkHost { name = "nixos"; modules = [ ./modules/gaming.nix ]; };
         laptop = mkHost { name = "laptop"; };
       };
     };
