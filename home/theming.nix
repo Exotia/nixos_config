@@ -58,6 +58,28 @@ let
       runHook postInstall
     '';
   };
+
+  # Pixel-art cursor to match Pixora. Only distributed via the AUR (no upstream
+  # repo), so it's pinned to an AUR commit `id`. Native size is 32px only.
+  pixelfun-cursors = pkgs.stdenvNoCC.mkDerivation {
+    pname = "pixelfun-cursors";
+    version = "unstable-2021-10-19";
+    src = pkgs.fetchurl {
+      name = "xcur-pixelfun-all-merge.tar.zst";
+      url = "https://aur.archlinux.org/cgit/aur.git/plain/xcur-pixelfun-all-merge.tar.zst?h=xcursor-pixelfun-all&id=6a934f716347e18dc29e110fef5d303abb4ba033";
+      hash = "sha256-BRz1Osw2a5D937icfPeGd4NP5kD4J08Ch0qhMigflrc=";
+    };
+    nativeBuildInputs = [ pkgs.zstd ];
+    sourceRoot = ".";
+    dontBuild = true;
+    dontFixup = true;
+    installPhase = ''
+      runHook preInstall
+      mkdir -p $out/share/icons
+      cp -r pixelfun* $out/share/icons/
+      runHook postInstall
+    '';
+  };
 in
 # One static dark theme for everything (no switching).
 {
@@ -108,6 +130,15 @@ in
 
   # Pixora Dark falls back to breeze-dark for icons it doesn't have
   home.packages = [ pkgs.kdePackages.breeze-icons ];
+
+  # Sets XCURSOR_THEME/SIZE, ~/.icons/default and the GTK cursor
+  home.pointerCursor = {
+    package = pixelfun-cursors;
+    name = "pixelfun3-eclipse";
+    size = 32; # the only size it ships; anything else gets scaled blurry
+    gtk.enable = true;
+    x11.enable = true; # XWayland apps
+  };
 
   # The freedesktop "prefer dark" setting. Browsers, Electron apps (Vesktop,
   # Spotify) and libadwaita apps read it via the xdg settings portal.

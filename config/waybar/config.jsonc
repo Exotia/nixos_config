@@ -4,7 +4,9 @@
     // Clicks open TUIs in ghostty with class "tui.<name>"; the "float-tui-panels"
     // window rule in config/hypr/hyprland.lua floats and centers them.
     // Side screens (desktop) get the clock-only bar below.
-    "output": ["!DP-2", "!HDMI-A-1", "*"],
+    // The laptop's external Acer is matched by make/model/serial first (first match wins),
+    // because it also plugs in as HDMI-A-1.
+    "output": ["Acer Technologies G246HL LWAEE0268569", "!DP-2", "!HDMI-A-1", "*"],
     "layer": "top",
     "position": "top",
     "modules-left": ["hyprland/workspaces", "group/media"],
@@ -128,7 +130,7 @@
 },
 {
     // Desktop side screens: clock only.
-    "output": ["DP-2", "HDMI-A-1"],
+    "output": ["!Acer Technologies G246HL LWAEE0268569", "DP-2", "HDMI-A-1"],
     "layer": "top",
     "position": "top",
     "modules-center": ["clock"],
