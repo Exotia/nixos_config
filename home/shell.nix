@@ -5,6 +5,8 @@
   home.shellAliases = {
     nrs = "sudo nixos-rebuild switch --flake ~/nixos-config#\"$(hostname)\"";
     nfu = "sudo nix flake update";
+    wgup = "nmcli connection up wg-home";     # home WireGuard tunnel (NetworkManager)
+    wgdown = "nmcli connection down wg-home";
   };
 
   programs.zsh = {

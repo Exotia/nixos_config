@@ -41,6 +41,10 @@
     fallback = true;
   };
 
+  # --- WireGuard to the FRITZ!Box (imported into NetworkManager, keys stay out of the repo) ---
+  # Strict reverse-path filtering drops the tunnel's replies when all traffic goes through it.
+  networking.firewall.checkReversePath = "loose";
+
   # Do not change: set at install time, keeps stateful data compatible.
   system.stateVersion = "26.11";
 }
